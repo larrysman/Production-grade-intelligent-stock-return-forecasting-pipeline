@@ -1,0 +1,24 @@
+[project]
+name = "stock-forecast-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "OLALYTICS", email = "Larrysman2004@yahoo.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.9.1",
+    "yfinance>=1.8.0",
+]
+
+[project.scripts]
+stock-forecast-project = "stock_forecast_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
