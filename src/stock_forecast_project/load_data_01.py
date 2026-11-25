@@ -8,7 +8,6 @@ from datetime import datetime
 from pathlib import Path
 import pandas as pd
 import yfinance as yf
-import pyarrow
 
 ### PATH TO THE FOLDERS
 # try:
