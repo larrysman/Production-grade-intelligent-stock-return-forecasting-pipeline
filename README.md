@@ -340,6 +340,27 @@ Investigate potential day-of-week and average stock returns grouped by day_of_we
 ### **FEATURE ENGINEERING ✅**
 
 
+### **BASELINE FORECASTING MODELS**
+
+##### **Objective**
+Establish benchmark forecasts that every future ML model must outperform.
+A model is useful only if: ML Model Performance > Baseline Performance. Without baselines, model evaluation becomes meaningless.
+
+**Baselines Considered**
+Model 1: Persistence Forecast
+- Prediction: Tommorrow Stock Return = Today's Stock Return
+- Mathematically:
+$$ y_{t+1} = r_{t} $$
+
+Model 2: Historical Mean Forecast
+- Prediction: Tomorrow Stock Return = Average Historical Stock Return
+- Mathematically:
+$$ y_{t+1} = mean_(stock_return) $$
+
+Model 3: Rolling Mean Forecast
+- Prediction: Tomorrow Stock Return = Average Recent Stock Return
+
+
 
 
 
