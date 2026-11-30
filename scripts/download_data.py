@@ -26,7 +26,7 @@ TO FORCE FRESH DOWNLOAD:
 from argparse import ArgumentParser
 from stock_forecast_project.data_loader import load_stock_data
 
-# ========== PARSE FUNCTION ====================
+# ========== CLI PARSE FUNCTION ====================
 def parse_args():
     """
     PARSE COMMAND-LINE ARGUMENTS

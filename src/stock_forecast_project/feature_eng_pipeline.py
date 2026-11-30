@@ -40,14 +40,14 @@ def building_features(
 
     return df
 
-if __name__ == "__main__":
-    ticker = input("Enter the stock market name (MSFT, AAPL, NVDA, TSLA...): ")
-    print(f"Downloading the {ticker} stock dataset...")
-    df = load_stock_data(ticker=ticker)
-    df = building_features(df)
-    print(df.columns.tolist())
-    print(f"The shape of the downloaded {ticker.upper()} stock dataset is {df.shape}.")
-    print(df.head())
+# if __name__ == "__main__":
+#     ticker = input("Enter the stock market name (MSFT, AAPL, NVDA, TSLA...): ")
+#     print(f"Downloading the {ticker} stock dataset...")
+#     df = load_stock_data(ticker=ticker)
+#     df = building_features(df)
+#     print(df.columns.tolist())
+#     print(f"The shape of the downloaded {ticker.upper()} stock dataset is {df.shape}.")
+#     print(df.head())
 
 
 # VERSION 2
