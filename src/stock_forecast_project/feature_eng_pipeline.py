@@ -18,6 +18,7 @@ from stock_forecast_project.feature_engineering import (
 # CONSTANT VARIABLES
 COL_OF_INTEREST = "adj_close"
 TARGET = "stock_return"
+PROJECT_TARGET = "next_day_return"
 
 
 # BUILDING THE FEATURE DATASET FROM THE FEATURE ENGINEERING TRANSFORMATIONS
@@ -31,7 +32,8 @@ def building_features(
     df = add_rsi_indicator(df)
     df = add_macd_indicator(df)
 
-    df[TARGET] = (
+    # DEFINING THE COLUMN FOR THE PROJECT TARGET - NEXT_DYA_RETURN FORECASTING
+    df[PROJECT_TARGET] = (
         df[TARGET]
         .shift(-1)
     )
@@ -74,7 +76,8 @@ def building_features_v2(ticker: str, df: pd.DataFrame, year_selected: int) -> p
     df = add_rsi_indicator(df)
     df = add_macd_indicator(df)
 
-    df[TARGET] = (
+    # DEFINING THE COLUMN FOR THE PROJECT TARGET - NEXT_DYA_RETURN FORECASTING
+    df[PROJECT_TARGET] = (
         df[TARGET]
         .shift(-1)
     )

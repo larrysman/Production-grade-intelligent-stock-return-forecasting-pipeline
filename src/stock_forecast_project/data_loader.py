@@ -61,7 +61,7 @@ def load_stock_data(
     # date_str = datetime.now().strftime("%d-%m-%Y_%H-%M-%S")
     # cache_file = CACHE_DIR/f"{TICKER}_{date_str}.parquet"
     cache_file = CACHE_DIR/f"{TICKER}.parquet"
-
+    
     today = datetime.now().date()
 
     # -------------------------------------------------------------------------
