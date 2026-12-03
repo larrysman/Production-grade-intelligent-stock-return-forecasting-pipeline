@@ -25,7 +25,8 @@ from stock_forecast_project.metrics import (
 # DEFINE THE TICKER
 TEST_TICKER = "MSFT"
 PERIOD_SELECTED = 10
-TARGET_COLUMN = "stock_return"
+# TARGET_COLUMN = "stock_return"
+TARGET_COLUMN = "next_day_return"
 
 def get_dataset():
 

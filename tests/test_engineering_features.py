@@ -18,7 +18,7 @@ from stock_forecast_project.feature_eng_pipeline import building_features
 
 
 # DEFINE THE TICKER
-TEST_TICKER = "MSFT"
+TEST_TICKER = "META"
 PERIOD_SELECTED = 10
 
 # ====== TEST MODULES ====== #
@@ -148,7 +148,7 @@ def test_target_exists():
     features_df = get_feature_dataset()
 
     assert (
-        "stock_return"
+        "next_day_return"
         in features_df.columns
     )
 

@@ -22,7 +22,7 @@ from stock_forecast_project.data_loader import (load_stock_data, CACHE_DIR)
 
 ## DEFINING THE TEST TICKER FOR THE TEST
 
-TEST_TICKER = "NVDA"
+TEST_TICKER = "META"
 
 def test_returns_dataframe():
     """

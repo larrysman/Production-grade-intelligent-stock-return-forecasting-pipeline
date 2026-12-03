@@ -360,6 +360,11 @@ $$ y_{t+1} = mean_(stock_return) $$
 Model 3: Rolling Mean Forecast
 - Prediction: Tomorrow Stock Return = Average Recent Stock Return
 
+###### **SUMMARY**
+The Historical Mean Baseline was selected as the primary benchmark because it achieved the lowest MAE (0.01245), lowest RMSE (0.01864), and best R² (-0.0014) among all baseline models.
+
+Although the Persistence Baseline achieved the highest directional accuracy (54.1%), its prediction errors were substantially larger. All future machine learning models must outperform the Historical Mean Baseline across MAE, RMSE, and R² to be considered successful.
+
 
 
 

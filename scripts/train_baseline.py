@@ -1,4 +1,4 @@
-## ====================== TRAINING AND EVALUATING THE BASELINE MODELS ========================= ##
+## ====================== TRAINING AND EVALUATING THE BASELINE MODELS - ORCHESTRATOR ========================= ##
 
 """
 TRAIN AND EVALUATE BASELINE FORECASTING MODELS.
@@ -34,7 +34,8 @@ from stock_forecast_project.metrics import (
 
 # CONSTANT VARIABLE
 PERIOD_SELECTED = 10
-TARGET_COLUMN = "stock_return"
+# TARGET_COLUMN = "stock_return"
+TARGET_COLUMN = "next_day_return"
 # PERSISTENCE COLUMN FOR PREDICTION
 COL_PERSISTENCE = "stock_return_lag_1"
 # ROLLING MEAN WINDOW COLUMN FOR PREDICTION
