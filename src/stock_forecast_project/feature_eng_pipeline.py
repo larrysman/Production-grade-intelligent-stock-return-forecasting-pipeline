@@ -32,7 +32,7 @@ def building_features(
     df = add_rsi_indicator(df)
     df = add_macd_indicator(df)
 
-    # DEFINING THE COLUMN FOR THE PROJECT TARGET - NEXT_DYA_RETURN FORECASTING
+    # DEFINING THE COLUMN FOR THE PROJECT TARGET - NEXT_DAY_RETURN FORECASTING
     df[PROJECT_TARGET] = (
         df[TARGET]
         .shift(-1)

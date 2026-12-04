@@ -2,7 +2,7 @@
 
 """
 MODEL UTILITIES
-SHARED UTILITIES USED ACROSS ALL FORECASTING MODELS
+- SHARED UTILITIES USED ACROSS ALL FORECASTING MODELS
 """
 
 # IMPORT LIBRARIES AND DEPENDENCIES
@@ -34,16 +34,16 @@ for directory in [
     CACHE_DIR,
     FEATURES_DIR,
     MODELS_DIR,
-    RESULTS_DIR,
+    RESULTS_DIR
 ]:
     directory.mkdir(
         parents=True,
-        exist_ok=True,
+        exist_ok=True
     )
 
 
 # =============================================================================
-# TARGET CONFIGURATION
+# PROJECT TARGET COLUMN
 # =============================================================================
 
 TARGET_COLUMN = (
@@ -97,8 +97,8 @@ FEATURE_COLUMNS = [
 # FEATURE AND TARGET SPLIT
 # =============================================================================
 
-def split_features_target(
-    df: pd.DataFrame,
+def splitting_df_into_features_target(
+    df: pd.DataFrame
 ):
     """
     SPLIT DATAFRAME INTO FEATURE MATRIX AND TARGET.
@@ -121,15 +121,12 @@ def split_features_target(
 
 def time_series_train_test_split(
     df: pd.DataFrame,
-    train_size: float = 0.80,
+    train_size: float = 0.80
 ):
     """
     TIME ORDERED SPLIT
     """
-
-    split_idx = int(
-        len(df) * train_size
-    )
+    split_idx = int(len(df) * train_size)
 
     train_df = (
         df.iloc[:split_idx]
@@ -141,17 +138,13 @@ def time_series_train_test_split(
         .copy()
     )
 
-    return (
-        train_df,
-        test_df,
-    )
-
+    return (train_df, test_df)
 
 
 # =============================================================================
 # SAVING THE TRAINED MODELS
 # =============================================================================
-def save_model(
+def save_trained_model(
     model,
     model_name: str,
     version: str
@@ -159,7 +152,6 @@ def save_model(
     """
     SAVE TRAINED MODEL
     """
-
     # VALIDATION
     if not version:
         raise ValueError("VERSION CANNOT BE EMPTY")
@@ -171,17 +163,12 @@ def save_model(
     )
 
     model_dir = (MODELS_DIR/clean_model_name)
-
-    model_dir.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
+    model_dir.mkdir(parents=True, exist_ok=True)
     model_path = (model_dir/f"{model_name}_model_{version}.pkl")
 
     joblib.dump(
         model,
-        model_path,
+        model_path
     )
 
     return model_path
@@ -191,7 +178,7 @@ def save_model(
 # LOADING THE SAVED TRAINED MODELS
 # =============================================================================
 
-def load_model(
+def load_trained_model(
     model_name: str,
     version: str
 ):
@@ -205,19 +192,75 @@ def load_model(
         .replace("-", "_")
     )
 
-    model_path = (
-        MODELS_DIR
-        /clean_model_name
-        /f"{clean_model_name}_model_{version}.pkl"
+    model_path = (MODELS_DIR/clean_model_name/f"{clean_model_name}_model_{version}.pkl")
+
+    return joblib.load(model_path)
+
+
+# =============================================================================
+# SAVE METRICS
+# =============================================================================
+
+def save_model_metrics(
+    metrics: dict,
+    ticker: str,
+    model_name: str,
+    version: str
+):
+    """
+    SAVE MODEL EVALUATION METRICS.
+
+    Parameters
+    ----------
+    metrics : dict
+        DICTIONARY CONTAINING MODEL METRICS
+
+    ticker : str
+        STOCK TICKER SYMBOL
+
+    model_name : str
+        MODEL NAME
+
+    version : str
+        MODEL VERSION
+
+    Returns
+    -------
+    Path
+        PATH TO SAVED METRICS FILE
+    """
+
+    if not version:
+        raise ValueError(
+            "VERSION CANNOT BE EMPTY"
+        )
+
+    safe_ticker = ticker.upper()
+
+    safe_model_name = (
+        model_name.lower()
+        .replace(" ", "_")
+        .replace("-", "_")
     )
 
-    return joblib.load(
-        model_path
+    metrics_path = (
+        RESULTS_DIR
+        /(
+            f"{safe_ticker}_"
+            f"{safe_model_name}_"
+            f"{version}.csv"
+        )
     )
 
+    metrics_df = pd.DataFrame([metrics])
 
-# COMPLETED...CONTINUE FROM TRAINING RANDOM FOREST MODEL
+    # SAVE METRICS TO CSV
+    metrics_df.to_csv(
+        metrics_path,
+        index=False,
+    )
 
+    return metrics_path
 
 
 
