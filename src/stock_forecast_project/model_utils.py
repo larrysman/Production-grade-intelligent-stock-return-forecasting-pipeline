@@ -89,7 +89,7 @@ FEATURE_COLUMNS = [
 
     # TECHNICAL INDICATORS
     "rsi_indicator",
-    "macd_indicator",
+    "macd_indicator"
 ]
 
 
@@ -103,16 +103,27 @@ def splitting_df_into_features_target(
     """
     SPLIT DATAFRAME INTO FEATURE MATRIX AND TARGET.
     """
+    # VALIDATION CHECKS
+    MISSING_FEATURES = [feature for feature in FEATURE_COLUMNS if feature not in df.columns]
+    if MISSING_FEATURES:
+        raise ValueError(
+            f"MISSING FEATURE: {MISSING_FEATURES}"
+        )
 
-    X = df[
+    if TARGET_COLUMN not in df.columns:
+        raise ValueError(
+            f"MISSING TARGET COLUMN: {TARGET_COLUMN}"
+        )
+
+    features_df = df[
         FEATURE_COLUMNS
     ].copy()
 
-    y = df[
+    target_series = df[
         TARGET_COLUMN
     ].copy()
 
-    return X, y
+    return features_df, target_series
 
 
 # =============================================================================
@@ -164,7 +175,7 @@ def save_trained_model(
 
     model_dir = (MODELS_DIR/clean_model_name)
     model_dir.mkdir(parents=True, exist_ok=True)
-    model_path = (model_dir/f"{model_name}_model_{version}.pkl")
+    model_path = (model_dir/f"{clean_model_name}_model_{version}.pkl")
 
     joblib.dump(
         model,
@@ -261,236 +272,3 @@ def save_model_metrics(
     )
 
     return metrics_path
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-from pathlib import Path
-import joblib
-import pandas as pd
-
-
-# =============================================================================
-# FEATURE CONFIGURATION
-# =============================================================================
-
-FEATURE_COLUMNS = [
-    "return",
-    "log_return",
-
-    "return_lag_1",
-    "return_lag_2",
-    "return_lag_3",
-    "return_lag_5",
-    "return_lag_10",
-
-    "rolling_mean_5",
-    "rolling_mean_10",
-    "rolling_mean_20",
-
-    "rolling_std_5",
-    "rolling_std_10",
-    "rolling_std_20",
-
-    "rsi",
-    "macd",
-
-    "volume",
-]
-
-TARGET_COLUMN = "target"
-
-
-# =============================================================================
-# FEATURE/TARGET SPLIT
-# =============================================================================
-
-def split_features_target(
-    df: pd.DataFrame,
-):
-    """
-    Split dataframe into features (X)
-    and target (y).
-
-    Parameters
-    ----------
-    df : pd.DataFrame
-
-    Returns
-    -------
-    tuple
-        (X, y)
-    """
-
-    X = df[FEATURE_COLUMNS].copy()
-
-    y = df[TARGET_COLUMN].copy()
-
-    return X, y
-
-
-# =============================================================================
-# TIME-SERIES TRAIN TEST SPLIT
-# =============================================================================
-
-def time_series_train_test_split(
-    df: pd.DataFrame,
-    train_size: float = 0.8,
-):
-    """
-    Chronological train-test split.
-
-    Parameters
-    ----------
-    df : pd.DataFrame
-
-    train_size : float
-        Fraction of observations used
-        for training.
-
-    Returns
-    -------
-    tuple
-        train_df, test_df
-    """
-
-    split_index = int(
-        len(df) * train_size
-    )
-
-    train_df = df.iloc[:split_index]
-
-    test_df = df.iloc[split_index:]
-
-    return train_df, test_df
-
-
-# =============================================================================
-# SAVE MODEL
-# =============================================================================
-
-def save_model(
-    model,
-    model_dir: Path,
-    filename: str = "model.pkl",
-):
-    """
-    Save model to disk.
-
-    Parameters
-    ----------
-    model : sklearn-compatible model
-
-    model_dir : Path
-
-    filename : str
-    """
-
-    model_dir.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    filepath = (
-        model_dir / filename
-    )
-
-    joblib.dump(
-        model,
-        filepath,
-    )
-
-    return filepath
-
-
-# =============================================================================
-# LOAD MODEL
-# =============================================================================
-
-def load_model(
-    model_path: Path,
-):
-    """
-    Load saved model.
-
-    Parameters
-    ----------
-    model_path : Path
-
-    Returns
-    -------
-    Trained model
-    """
-
-    return joblib.load(
-        model_path
-    )
-
-
-# =============================================================================
-# SAVE METRICS
-# =============================================================================
-
-def save_metrics(
-    metrics: dict,
-    output_file: Path,
-):
-    """
-    Save metrics dictionary as CSV.
-
-    Parameters
-    ----------
-    metrics : dict
-
-    output_file : Path
-    """
-
-    output_file.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    metrics_df = pd.DataFrame(
-        [metrics]
-    )
-
-    metrics_df.to_csv(
-        output_file,
-        index=False,
-    )
-
-    return output_file

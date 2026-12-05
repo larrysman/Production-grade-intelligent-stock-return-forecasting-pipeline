@@ -25,7 +25,7 @@ PROJECT_TARGET = "next_day_return"
 def building_features(
         df: pd.DataFrame
 ) -> pd.DataFrame:
-
+    
     df = add_stock_return_features(df)
     df = add_lag_stock_return_features(df)
     df = add_rolling_features(df)
@@ -89,7 +89,6 @@ def building_features_v2(ticker: str, df: pd.DataFrame, year_selected: int) -> p
 # if __name__ == "__main__":
 #     ticker = input("Enter the stock market name (MSFT, AAPL, NVDA, TSLA...): ")
 #     print(f"Downloading the {ticker} stock dataset...")
-#     df = load_stock_data(ticker=ticker)
 #     df = building_features_v2(ticker=ticker, df=df, year_selected=10)
 #     print(df.columns.tolist())
 #     print(f"The shape of the downloaded {ticker.upper()} stock dataset is {df.shape}.")

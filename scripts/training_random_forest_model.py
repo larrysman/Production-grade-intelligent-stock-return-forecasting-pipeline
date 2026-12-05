@@ -24,10 +24,12 @@ from stock_forecast_project.model_utils import (
     splitting_df_into_features_target,
     time_series_train_test_split,
     save_trained_model,
-    save_model_metrics,
+    save_model_metrics
     
 )
 
+# YEAR OF INTEREST FOR TRAINING THE MODEL - 10 YEARS
+SELECTED_PERIOD = 10
 
 # =============================================================================
 # COMMAND LINE INTERFACE
@@ -50,7 +52,7 @@ def parse_args():
         "--version",
         type=str,
         default="v1",
-        help="MODEL VERSION"
+        help="MODEL VERSIONING EXAMPLE (v1, v2, v3...)"
     )
 
     return parser.parse_args()
@@ -61,11 +63,11 @@ def parse_args():
 # =============================================================================
 
 def prepare_dataset(
-    ticker: str,
+    ticker: str
 ):
 
     df = load_stock_data(
-        ticker=ticker,
+        ticker=ticker
     )
 
     # SELECT THE RECENT DATA FOR TRAINING - 10-YEAR RESEARCH WINDOW
@@ -73,7 +75,7 @@ def prepare_dataset(
 
     start_date = (
         end_date
-        - pd.DateOffset(years=10)
+        - pd.DateOffset(years=SELECTED_PERIOD)
     )
 
     df = (
@@ -109,7 +111,7 @@ def main():
     features_df = prepare_dataset(
         ticker=args.ticker
     )
-
+    
     # =============================================================================
     # TRAIN TEST SPLIT
     # =============================================================================
@@ -190,15 +192,12 @@ def main():
 
     save_model_metrics(
         metrics=metrics,
-        filename=(
-            f"{args.ticker.upper()}_"
-            f"random_forest_"
-            f"{args.version}.csv"
-        ),
+        ticker=args.ticker,
+        model_name="random_forest",
+        version=args.version
     )
-
     print(
-        f"\nMODEL SAVED TO:\n{model_path}"
+        f"\nMODEL SAVED TO:\n{str(model_path).split('stock_forecast_project')[-1]}"
     )
 
 
