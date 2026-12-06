@@ -19,6 +19,10 @@ models/
 # IGNORE ALL CONFIGURATION
 config/
 
+# IGNORE CATBOOSTREGRESSOR TRAINING ARTIFACTS
+catboost_info/
+
+
 
 
 
