@@ -4,6 +4,7 @@ FEATURE ENGINEERING PIPELINE
 """
 
 # IMPORT LIBRARIES AND DEPENDENCIES
+import numpy as np
 import pandas as pd
 
 from stock_forecast_project.data_loader import load_stock_data
@@ -38,7 +39,16 @@ def building_features(
         .shift(-1)
     )
 
+    # REMOVE ROWS CREATED BY ROLLING WINDOWS, LAGGING, AND SHIFTING OPERATIONS
     df = df.dropna().reset_index(drop=True)
+    
+    # REMOVE ROWS WITH INVALID OR INFINITE NUMERICAL VALUES
+    df = (
+        df.replace(
+            [np.inf, -np.inf],
+            np.nan
+        ).dropna().reset_index(drop=True)
+    )
 
     return df
 

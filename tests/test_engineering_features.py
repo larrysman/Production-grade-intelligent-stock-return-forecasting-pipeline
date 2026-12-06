@@ -12,12 +12,13 @@ TESTS FOR FEATURE ENGINEERING PIPELINE.
 """
 
 # IMPORT LIBRARIES AND DEPENDENCIES
+import numpy as np
 import pandas as pd
 from stock_forecast_project.data_loader import load_stock_data
 from stock_forecast_project.feature_eng_pipeline import building_features
 
 
-# DEFINE THE TICKER
+# DEFINE THE TICKER AND PERIOD - CONFIGURATION FOR TESTING
 TEST_TICKER = "META"
 PERIOD_SELECTED = 10
 
@@ -176,3 +177,22 @@ def test_target_not_all_zero():
         .sum()
         > 0
     )
+
+# TEST 12
+def test_no_infinite_values():
+    """
+    VERIFY THAT NO INFINITE VALUES EXIST IN THE ENGINEERED DATASET
+    """
+
+    features_df = get_feature_dataset()
+
+    NUMERIC_DF = (
+        features_df
+        .select_dtypes(include="number")
+    )
+
+    INF_MASK = np.isinf(
+        NUMERIC_DF.to_numpy()
+    )
+
+    assert not INF_MASK.any(), ("ENGINEERED DATASET CONTAINS INFINITE VALUES")
