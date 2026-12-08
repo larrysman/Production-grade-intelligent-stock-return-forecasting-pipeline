@@ -212,6 +212,72 @@ def load_trained_model(
 # SAVE METRICS
 # =============================================================================
 
+# def save_model_metrics(
+#     metrics: dict,
+#     ticker: str,
+#     model_name: str,
+#     version: str
+# ):
+#     """
+#     SAVE MODEL EVALUATION METRICS.
+
+#     Parameters
+#     ----------
+#     metrics : dict
+#         DICTIONARY CONTAINING MODEL METRICS
+
+#     ticker : str
+#         STOCK TICKER SYMBOL
+
+#     model_name : str
+#         MODEL NAME
+
+#     version : str
+#         MODEL VERSION
+
+#     Returns
+#     -------
+#     Path
+#         PATH TO SAVED METRICS FILE
+#     """
+
+#     if not version:
+#         raise ValueError(
+#             "VERSION CANNOT BE EMPTY"
+#         )
+
+#     safe_ticker = ticker.upper()
+
+#     safe_model_name = (
+#         model_name.lower()
+#         .replace(" ", "_")
+#         .replace("-", "_")
+#     )
+
+#     metrics_path = (
+#         RESULTS_DIR
+#         /(
+#             f"{safe_ticker}_"
+#             f"{safe_model_name}_"
+#             f"{version}.csv"
+#         )
+#     )
+
+#     metrics_df = pd.DataFrame([metrics])
+
+#     # SAVE METRICS TO CSV
+#     metrics_df.to_csv(
+#         metrics_path,
+#         index=False,
+#     )
+
+#     return metrics_path
+
+
+# =============================================================================
+# SAVE METRICS
+# =============================================================================
+
 def save_model_metrics(
     metrics: dict,
     ticker: str,
@@ -219,7 +285,7 @@ def save_model_metrics(
     version: str
 ):
     """
-    SAVE MODEL EVALUATION METRICS.
+    SAVE MODEL EVALUATION METRICS
 
     Parameters
     ----------
@@ -263,7 +329,14 @@ def save_model_metrics(
         )
     )
 
-    metrics_df = pd.DataFrame([metrics])
+    metrics_to_save = {
+        "ticker": safe_ticker,
+        "model": safe_model_name,
+        "version": version,
+        **metrics,
+    }
+
+    metrics_df = pd.DataFrame([metrics_to_save])
 
     # SAVE METRICS TO CSV
     metrics_df.to_csv(
