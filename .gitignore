@@ -23,6 +23,12 @@ config/
 catboost_info/
 
 
+# IGNORE THE REPORTS FOLDER
+reports/
+summary_report/
+
+
+
 
 
 
