@@ -28,6 +28,14 @@ reports/
 summary_report/
 
 
+# IGNORING CREATED FOLDERS FOR THE PROJECT TILL AFTER ARRANGED
+src/stock_forecast_project/data
+src/stock_forecast_project/features
+src/stock_forecast_project/models
+src/stock_forecast_project/model_optimization
+
+
+
 
 
 
