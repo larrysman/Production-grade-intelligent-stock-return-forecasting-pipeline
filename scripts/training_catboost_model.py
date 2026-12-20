@@ -30,6 +30,8 @@ from stock_forecast_project.model_utils import (
 
 # YEAR OF INTEREST FOR TRAINING THE MODEL - 10 YEARS
 SELECTED_PERIOD = 10
+# TRAINING SIZE
+TRAINING_SIZE = 0.8
 
 # =============================================================================
 # COMMAND LINE INTERFACE
@@ -122,7 +124,7 @@ def main():
     train_df, test_df = (
         time_series_train_test_split(
             features_df,
-            train_size=0.80
+            train_size=TRAINING_SIZE
         )
     )
 
@@ -171,17 +173,11 @@ def main():
         y_pred=predictions
     )
 
-    print("\nCATBOOST MODELS METRICS")
-
-    print("-"*30)
-
+    print("\nCATBOOST MODELS METRICS: ")
+    print("-" * 30)
     for metric, value in metrics.items():
-
-        print(
-            f"{metric}: {value:.6f}"
-        )
-
-    print("-"*30)
+        print(f"{metric}: {value:.6f}")
+    print("-" * 30)
 
     # =============================================================================
     # SAVE MODEL AND METRICS
@@ -190,7 +186,8 @@ def main():
     model_path = save_trained_model(
         model=model,
         model_name="catboost",
-        version=args.version
+        version=args.version,
+        ticker=args.ticker
     )
 
     # =============================================================================
@@ -203,10 +200,7 @@ def main():
         model_name="catboost",
         version=args.version
     )
-    print(
-        f"\nMODEL SAVED TO:\n{str(model_path).split('stock_forecast_project')[-1]}"
-    )
-
+    print(f"\nMODEL SAVED TO:\n{str(model_path).split('stock_forecast_project')[-1]}")
 
 if __name__ == "__main__":
     main()

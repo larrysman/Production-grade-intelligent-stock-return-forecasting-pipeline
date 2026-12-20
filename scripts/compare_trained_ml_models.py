@@ -20,13 +20,13 @@ import pandas as pd
 try:
     PROJECT_ROOT = (Path(__file__).resolve().parent.parent)
 except NameError:
-    PROJECT_ROOT = (Path.cwd().parent)
+    PROJECT_ROOT = (Path.cwd())
 
 
 RESULTS_DIR = (PROJECT_ROOT/"reports"/"results")
 
 # COMPARE BEST REGRESSOR MODEL DIRECTORY
-LEADERBOARD_DIR = (PROJECT_ROOT/"summary_report")
+LEADERBOARD_DIR = (PROJECT_ROOT/"leaderboard_summary")
 
 LEADERBOARD_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -323,7 +323,7 @@ def save_leaderboard(
         .copy()
     )
 
-    output_file = (LEADERBOARD_DIR/"model_leaderboard.csv")
+    output_file = (LEADERBOARD_DIR/"model_metrics_leaderboard.csv")
 
     leaderboard_to_save.to_csv(
         output_file,
@@ -341,10 +341,8 @@ def display_summary(
     leaderboard_df: pd.DataFrame
 ):
 
-    print("\nMODEL LEADERBOARD")
-
-    print("=" * 80)
-
+    print("\nMODEL LEADERBOARD: ")
+    print("=" * 100)
     print(
         leaderboard_df[
             [
@@ -367,7 +365,7 @@ def display_summary(
         .iloc[0]
     )
 
-    print("\nCHAMPION MODEL")
+    print("\nCHAMPION MODEL: ")
 
     print("-" * 100)
 
@@ -415,8 +413,8 @@ def main():
     )
 
     print(
-        f"\nLeaderboard Saved To:\n"
-        f"{leaderboard_path}"
+        f"\nMODEL METRICS LEADERBOARD SAVED TO:\n"
+        f"{str(leaderboard_path).split('stock_forecast_project')[-1]}"
     )
 
 

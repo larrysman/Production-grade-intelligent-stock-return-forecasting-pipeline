@@ -47,12 +47,14 @@ except NameError:
 
 REPORTS_DIR = (PROJECT_ROOT/"reports")
 
-REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+# REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 OPTIMIZATION_RESULTS_DIR = (REPORTS_DIR/"optimization")
 
 OPTIMIZATION_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
+# TRAINING SIZE
+TRAINING_SIZE = 0.8
 
 # =============================================================================
 # COMMAND LINE INTERFACE
@@ -136,8 +138,6 @@ def prepare_dataset(
 
     return feature_df
 
-
-# SAVE BEST PARAMETERS
 # =============================================================================
 # SAVE BEST PARAMETERS
 # =============================================================================
@@ -159,23 +159,13 @@ def save_best_parameters(
         )
     )
 
-    with open(
-        output_file,
-        "w",
-        encoding="utf-8"
-    ) as file:
+    with open(output_file, "w", encoding="utf-8") as file:
 
-        json.dump(
-            best_parameters,
-            file,
-            indent=4,
-        )
+        json.dump(best_parameters, file, indent=4)
 
     return output_file
 
 
-
-# SAVE OPTIMIZATION SUMMARY
 # =============================================================================
 # SAVE OPTIMIZATION SUMMARY
 # =============================================================================
@@ -207,7 +197,7 @@ def save_optimization_results(
             f"{ticker.upper()}_"
             f"{model_name}_"
             f"{version}_"
-            f"optimization_results.csv"
+            f"optimized_results.csv"
         )
     )
 
@@ -266,9 +256,8 @@ def save_search_results(
     return output_file
 
 
-# MAIN FUNCTION ORCHESTRATION
 # =============================================================================
-# MAIN
+# MAIN FUNCTION FOR ORCHESTRATION
 # =============================================================================
 
 def main():
@@ -276,7 +265,7 @@ def main():
     args = parse_args()
 
     print(
-        f"\nOPTIMIZING "
+        f"\nOPTIMIZING... "
         f"{args.model.upper()} "
         f"FOR "
         f"{args.ticker.upper()}"
@@ -293,7 +282,7 @@ def main():
     train_df, test_df = (
         time_series_train_test_split(
             feature_df,
-            train_size=0.80,
+            train_size=TRAINING_SIZE,
         )
     )
 
@@ -356,6 +345,7 @@ def main():
         model=best_estimator,
         model_name=args.model,
         version=args.version,
+        ticker=args.ticker
     )
 
     # -------------------------------------------------------------------------
@@ -393,43 +383,36 @@ def main():
         )
     )
 
-    print(
-        "\nOPTIMIZATION COMPLETE"
-    )
+    print("\nOPTIMIZATION COMPLETED: ")
 
-    print(
-        f"\nBest Score: "
+    print("-" * 30)
+    print(f"\nBEST_SCORE: "
         f"{best_score:.6f}"
     )
 
-    print(
-        "\nBest Parameters:"
-    )
-
+    print("\nBEST_PARAMETERS: ")
     for key, value in best_parameters.items():
-
-        print(
-            f"{key}: {value}"
-        )
+        print(f"{key}: {value}")
+    print("-" * 30)
 
     print(
-        f"\nOPTIMIZED MODEL:\n"
-        f"{model_path}"
+        f"\nOPTIMIZED_MODEL:\n"
+        f"{str(model_path).split('stock_forecast_project')[-1]}"
     )
 
     print(
-        f"\nPARAMETERS:\n"
-        f"{parameter_path}"
+        f"\nPARAMETERS: \n"
+        f"{str(parameter_path).split('stock_forecast_project')[-1]}"
     )
 
     print(
-        f"\nRESULTS:\n"
-        f"{results_path}"
+        f"\nRESULTS: \n"
+        f"{str(results_path).split('stock_forecast_project')[-1]}"
     )
 
     print(
-        f"\nSEARCH RESULTS:\n"
-        f"{search_results_path}"
+        f"\nSEARCH RESULTS: \n"
+        f"{str(search_results_path).split('stock_forecast_project')[-1]}"
     )
 
 

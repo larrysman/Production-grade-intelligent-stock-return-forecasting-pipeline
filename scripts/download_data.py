@@ -63,13 +63,13 @@ def main():
         refresh=args.refresh,
     )
 
-    print("\nDOWNLOAD COMPLETED")
+    print("\nDOWNLOAD COMPLETED: ")
     print("=" * 30)
-    print(f"Ticker      : {args.ticker.upper()}")
-    print(f"Rows        : {len(df):,}")
-    print(f"Columns     : {df.shape[1]}")
-    print(f"Start Date  : {df['date'].min().date()}")
-    print(f"End Date    : {df['date'].max().date()}")
+    print(f"TICKER      : {args.ticker.upper()}")
+    print(f"ROWS        : {len(df):,}")
+    print(f"COLUMNS     : {df.shape[1]}")
+    print(f"START_DATE  : {df['date'].min().date()}")
+    print(f"END_DATE    : {df['date'].max().date()}")
     print("=" * 30)
 
 

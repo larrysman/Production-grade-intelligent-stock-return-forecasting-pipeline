@@ -1,4 +1,4 @@
-# TESTING THE HYPERPARAMETER OPTIMIZATION PIPELINE
+# ============================ TESTING THE HYPERPARAMETER OPTIMIZATION PIPELINE ====================================== #
 
 """
 THE GOAL IS NOT TO FULLY OPTIMIZE EVERY MODEL DURING TESTING BUT THE GOAL IS TO TEST:
@@ -53,11 +53,13 @@ from stock_forecast_project.optimization_config import (
 
 
 # TEST CONFIGURATION
-TEST_TICKER = "META"
+TEST_TICKER = "MSFT"
 PERIOD_SELECTED = 10
+TRAINING_SIZE = 0.8
+TEST_MODEL = "random_forest"
 
 
-# DATASET FIXTURE
+# DATASET FIXTURE & PREPARATION
 def get_feature_dataset():
 
     df = load_stock_data(
@@ -99,7 +101,7 @@ def get_training_data():
     train_df, _ = (
         time_series_train_test_split(
             feature_df,
-            train_size=0.80,
+            train_size=TRAINING_SIZE
         )
     )
 
@@ -156,7 +158,7 @@ def test_search_hyperparameters_space_not_empty():
 # TEST 03
 def test_get_search_space():
 
-    search_space = (get_search_hyperparameters("random_forest"))
+    search_space = (get_search_hyperparameters(TEST_MODEL))
 
     assert isinstance(search_space, dict)
 
@@ -166,7 +168,7 @@ def test_get_model_builder():
 
     builder = (
         get_model_builder(
-            "random_forest"
+            TEST_MODEL
         )
     )
 
@@ -179,7 +181,7 @@ def test_create_estimator():
 
     estimator = (
         create_estimator(
-            "random_forest"
+            TEST_MODEL
         )
     )
 
@@ -190,7 +192,7 @@ def test_get_optimization_objects():
 
     estimator, search_space = (
         get_optimization_objects(
-            "random_forest"
+            TEST_MODEL
         )
     )
 
@@ -215,7 +217,7 @@ def test_optimize_model():
 
     optimizer = (
         optimize_model(
-            model_name="random_forest",
+            model_name=TEST_MODEL,
             X_train=X_train,
             y_train=y_train,
             optimization_config=TEST_RANDOM_SEARCH_CONFIG
@@ -237,7 +239,7 @@ def test_best_estimator():
 
     optimizer = (
         optimize_model(
-            model_name="random_forest",
+            model_name=TEST_MODEL,
             X_train=X_train,
             y_train=y_train,
             optimization_config=TEST_RANDOM_SEARCH_CONFIG
@@ -263,7 +265,7 @@ def test_best_parameters():
 
     optimizer = (
         optimize_model(
-            model_name="random_forest",
+            model_name=TEST_MODEL,
             X_train=X_train,
             y_train=y_train,
             optimization_config=TEST_RANDOM_SEARCH_CONFIG
@@ -289,7 +291,7 @@ def test_best_score():
 
     optimizer = (
         optimize_model(
-            model_name="random_forest",
+            model_name=TEST_MODEL,
             X_train=X_train,
             y_train=y_train,
             optimization_config=TEST_RANDOM_SEARCH_CONFIG
@@ -315,7 +317,7 @@ def test_search_results():
 
     optimizer = (
         optimize_model(
-            model_name="random_forest",
+            model_name=TEST_MODEL,
             X_train=X_train,
             y_train=y_train,
             optimization_config=TEST_RANDOM_SEARCH_CONFIG
@@ -334,8 +336,3 @@ def test_search_results():
     )
 
     assert (not results_df.empty)
-
-
-
-
-

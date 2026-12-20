@@ -1,4 +1,4 @@
-# ================ EVALUATE BASELINE PIPELINE ================= #
+# ================ DISPLAYING THE BASELINE METRICS ================= #
 
 """
 DISPLAY BASELINE RESULTS.
@@ -12,13 +12,9 @@ import pandas as pd
 try:
     PROJECT_ROOT = Path(__file__).resolve().parent.parent
 except NameError:
-    PROJECT_ROOT = Path.cwd().parent
+    PROJECT_ROOT = Path.cwd()
 
-RESULTS_DIR = (
-    PROJECT_ROOT
-    /"reports"
-    /"results"
-)
+RESULTS_DIR = (PROJECT_ROOT/"reports"/"baseline")
 
 
 # ========== EVALUATION FUNCTIONS ================== #
@@ -37,13 +33,9 @@ def main():
 
     for file in metric_files:
 
-        print(
-            f"\nRESULTS: {file.name}"
-        )
+        print(f"\nRESULTS: {file.name}")
 
-        print(
-            pd.read_csv(file)
-        )
+        print(pd.read_csv(file))
 
 
 if __name__ == "__main__":

@@ -155,17 +155,21 @@ def time_series_train_test_split(
 # =============================================================================
 # SAVING THE TRAINED MODELS
 # =============================================================================
+
 def save_trained_model(
     model,
     model_name: str,
-    version: str
+    version: str,
+    ticker: str
 ) -> Path:
     """
-    SAVE TRAINED MODEL
+    SAVE TRAINED MODEL FOR SPECIFIC TICKER
     """
     # VALIDATION
     if not version:
         raise ValueError("VERSION CANNOT BE EMPTY")
+
+    safe_ticker = ticker.strip().upper()
 
     clean_model_name = (
         model_name.lower()
@@ -173,7 +177,7 @@ def save_trained_model(
         .replace("-", "_")
     )
 
-    model_dir = (MODELS_DIR/clean_model_name)
+    model_dir = (MODELS_DIR/safe_ticker/clean_model_name)
     model_dir.mkdir(parents=True, exist_ok=True)
     model_path = (model_dir/f"{clean_model_name}_model_{version}.pkl")
 
@@ -184,100 +188,87 @@ def save_trained_model(
 
     return model_path
 
+# def save_trained_model(
+#     model,
+#     model_name: str,
+#     version: str
+# ) -> Path:
+#     """
+#     SAVE TRAINED MODEL
+#     """
+#     # VALIDATION
+#     if not version:
+#         raise ValueError("VERSION CANNOT BE EMPTY")
+
+#     clean_model_name = (
+#         model_name.lower()
+#         .replace(" ", "_")
+#         .replace("-", "_")
+#     )
+
+#     model_dir = (MODELS_DIR/clean_model_name)
+#     model_dir.mkdir(parents=True, exist_ok=True)
+#     model_path = (model_dir/f"{clean_model_name}_model_{version}.pkl")
+
+#     joblib.dump(
+#         model,
+#         model_path
+#     )
+
+#     return model_path
+
 
 # =============================================================================
 # LOADING THE SAVED TRAINED MODELS
 # =============================================================================
-
+# VERSION 2
 def load_trained_model(
     model_name: str,
-    version: str
+    version: str,
+    ticker: str
 ):
     """
-    LOADING THE TRAINED MODEL
+    LOADING THE TRAINED MODEL FOR A SPECIFIC TICKER
     """
-
+    safe_ticker = ticker.strip().upper()
+    
     clean_model_name = (
         model_name.lower()
         .replace(" ", "_")
         .replace("-", "_")
     )
 
-    model_path = (MODELS_DIR/clean_model_name/f"{clean_model_name}_model_{version}.pkl")
+    model_path = (MODELS_DIR/safe_ticker/clean_model_name/f"{clean_model_name}_model_{version}.pkl")
+
+    if not model_path.exists():
+        raise FileNotFoundError(f"MODEL NOT FOUND: {model_path}")
 
     return joblib.load(model_path)
 
-
-# =============================================================================
-# SAVE METRICS
-# =============================================================================
-
-# def save_model_metrics(
-#     metrics: dict,
-#     ticker: str,
+# VERSION 1
+# def load_trained_model(
 #     model_name: str,
 #     version: str
 # ):
 #     """
-#     SAVE MODEL EVALUATION METRICS.
-
-#     Parameters
-#     ----------
-#     metrics : dict
-#         DICTIONARY CONTAINING MODEL METRICS
-
-#     ticker : str
-#         STOCK TICKER SYMBOL
-
-#     model_name : str
-#         MODEL NAME
-
-#     version : str
-#         MODEL VERSION
-
-#     Returns
-#     -------
-#     Path
-#         PATH TO SAVED METRICS FILE
+#     LOADING THE TRAINED MODEL
 #     """
 
-#     if not version:
-#         raise ValueError(
-#             "VERSION CANNOT BE EMPTY"
-#         )
-
-#     safe_ticker = ticker.upper()
-
-#     safe_model_name = (
+#     clean_model_name = (
 #         model_name.lower()
 #         .replace(" ", "_")
 #         .replace("-", "_")
 #     )
 
-#     metrics_path = (
-#         RESULTS_DIR
-#         /(
-#             f"{safe_ticker}_"
-#             f"{safe_model_name}_"
-#             f"{version}.csv"
-#         )
-#     )
+#     model_path = (MODELS_DIR/clean_model_name/f"{clean_model_name}_model_{version}.pkl")
 
-#     metrics_df = pd.DataFrame([metrics])
-
-#     # SAVE METRICS TO CSV
-#     metrics_df.to_csv(
-#         metrics_path,
-#         index=False,
-#     )
-
-#     return metrics_path
+#     return joblib.load(model_path)
 
 
 # =============================================================================
 # SAVE METRICS
 # =============================================================================
-
+# VERSION 2
 def save_model_metrics(
     metrics: dict,
     ticker: str,
@@ -345,3 +336,65 @@ def save_model_metrics(
     )
 
     return metrics_path
+
+# VERSION 1
+# def save_model_metrics(
+#     metrics: dict,
+#     ticker: str,
+#     model_name: str,
+#     version: str
+# ):
+#     """
+#     SAVE MODEL EVALUATION METRICS.
+
+#     Parameters
+#     ----------
+#     metrics : dict
+#         DICTIONARY CONTAINING MODEL METRICS
+
+#     ticker : str
+#         STOCK TICKER SYMBOL
+
+#     model_name : str
+#         MODEL NAME
+
+#     version : str
+#         MODEL VERSION
+
+#     Returns
+#     -------
+#     Path
+#         PATH TO SAVED METRICS FILE
+#     """
+
+#     if not version:
+#         raise ValueError(
+#             "VERSION CANNOT BE EMPTY"
+#         )
+
+#     safe_ticker = ticker.upper()
+
+#     safe_model_name = (
+#         model_name.lower()
+#         .replace(" ", "_")
+#         .replace("-", "_")
+#     )
+
+#     metrics_path = (
+#         RESULTS_DIR
+#         /(
+#             f"{safe_ticker}_"
+#             f"{safe_model_name}_"
+#             f"{version}.csv"
+#         )
+#     )
+
+#     metrics_df = pd.DataFrame([metrics])
+
+#     # SAVE METRICS TO CSV
+#     metrics_df.to_csv(
+#         metrics_path,
+#         index=False,
+#     )
+
+#     return metrics_path

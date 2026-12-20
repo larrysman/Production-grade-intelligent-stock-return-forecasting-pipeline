@@ -1,4 +1,4 @@
-# STAGE 3.2 - ENGINEERING FEATURES PIPELINE
+# STAGE 3 - ENGINEERING FEATURES PIPELINE
 
 """
 THE PIPELINE WILL:
@@ -34,7 +34,7 @@ from stock_forecast_project.feature_eng_pipeline import (building_features, buil
 try:
     PROJECT_ROOT = Path(__file__).resolve().parent.parent
 except NameError:
-    PROJECT_ROOT = Path.cwd().parent
+    PROJECT_ROOT = Path.cwd()
 
 FEATURES_DIR = PROJECT_ROOT/"data"/"features"
 
@@ -102,7 +102,9 @@ def main():
     print(f"TICKER: {args.ticker.upper()}")
     print(f"ROWS: {features_df.shape[0]}")
     print(f"COLUMNS: {features_df.shape[1]}")
-    print(f"SAVED TO: {output_file}")
+    print(f"START_DATE: {features_df['date'].min().date()}")
+    print(f"END_DATE: {features_df['date'].max().date()}")
+    # print(f"SAVED TO: {output_file}")
     print(features_df.columns.tolist())
     print("-" * 30)
 

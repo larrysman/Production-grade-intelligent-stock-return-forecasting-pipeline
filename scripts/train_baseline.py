@@ -22,9 +22,7 @@ from stock_forecast_project.feature_eng_pipeline import (
 )
 
 from stock_forecast_project.baseline import (
-    persistence_forecast_baseline,
-    historical_mean_forecast_baseline,
-    rolling_mean_forecast_baseline
+    historical_mean_forecast_baseline
 )
 
 from stock_forecast_project.metrics import (
@@ -40,24 +38,19 @@ TARGET_COLUMN = "next_day_return"
 COL_PERSISTENCE = "stock_return_lag_1"
 # ROLLING MEAN WINDOW COLUMN FOR PREDICTION
 ROLLING_WINDOW_COLUMN = "rolling_mean_20"
+# TRAINING SIZE
+TRAINING_SIZE = 0.8
 
 
 # ===== FOLDER PATH ======================================
 try:
     PROJECT_ROOT = Path(__file__).resolve().parent.parent
 except NameError:
-    PROJECT_ROOT = Path.cwd().parent
+    PROJECT_ROOT = Path.cwd()
 
-RESULTS_DIR = (
-    PROJECT_ROOT
-    /"reports"
-    /"results"
-)
+RESULTS_DIR = (PROJECT_ROOT/"reports"/"baseline")
 
-RESULTS_DIR.mkdir(
-    parents=True,
-    exist_ok=True,
-)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # ========== PARSER EXECUTABLE MODULES =========== #
@@ -104,7 +97,7 @@ def prepare_data(
 # ========= TIME SERIES DATA SPLIT =============== #
 def train_test_timeseries_split(
     df,
-    train_size: float = 0.8,
+    train_size: float = TRAINING_SIZE,
 ):
 
     split_idx = int(
@@ -233,15 +226,11 @@ def main():
         index=False,
     )
 
-    print(
-        "\nBASELINE RESULTS: "
-    )
-
+    print("\nBASELINE RESULTS: ")
+    print("-" * 30)
     print(results_df)
-
-    print(
-        f"\nSaved to:\n{output_file}"
-    )
+    print(f"\nSAVED TO:\n{str(output_file).split('stock_forecast_project')[-1]}")
+    print("-" * 30)
 
 
 if __name__ == "__main__":
