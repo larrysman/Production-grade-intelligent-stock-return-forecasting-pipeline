@@ -315,6 +315,7 @@ def test_save_and_load_model():
     model_path = save_trained_model(
         model=model,
         model_name="random_forest",
+        ticker="MSFT",
         version="pytest"
     )
 
@@ -322,6 +323,7 @@ def test_save_and_load_model():
 
     loaded_model = load_trained_model(
         model_name="random_forest",
+        ticker="MSFT",
         version="pytest"
     )
 

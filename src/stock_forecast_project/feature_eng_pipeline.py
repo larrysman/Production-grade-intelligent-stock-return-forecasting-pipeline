@@ -24,9 +24,11 @@ PROJECT_TARGET = "next_day_return"
 
 # BUILDING THE FEATURE DATASET FROM THE FEATURE ENGINEERING TRANSFORMATIONS
 def building_features(
-        df: pd.DataFrame
+        df: pd.DataFrame,
+        for_prediction: bool=False
 ) -> pd.DataFrame:
-    
+
+    df = df.copy()
     df = add_stock_return_features(df)
     df = add_lag_stock_return_features(df)
     df = add_rolling_features(df)
@@ -34,21 +36,28 @@ def building_features(
     df = add_macd_indicator(df)
 
     # DEFINING THE COLUMN FOR THE PROJECT TARGET - NEXT_DAY_RETURN FORECASTING
-    df[PROJECT_TARGET] = (
-        df[TARGET]
-        .shift(-1)
-    )
+    # df[PROJECT_TARGET] = (
+    #     df[TARGET]
+    #     .shift(-1)
+    # )
+
+    # TRAINING DATASET
+    if not for_prediction:
+        df[PROJECT_TARGET] = (df[TARGET].shift(-1))
+    # FORECASTING DATASET - FUTURE TARGET IS NOT REQUIRED FOR PREDICTION
+    else:
+        df = df.drop(columns=[PROJECT_TARGET], errors="ignore")
 
     # REMOVE ROWS CREATED BY ROLLING WINDOWS, LAGGING, AND SHIFTING OPERATIONS
     df = df.dropna().reset_index(drop=True)
     
     # REMOVE ROWS WITH INVALID OR INFINITE NUMERICAL VALUES
-    df = (
-        df.replace(
-            [np.inf, -np.inf],
-            np.nan
-        ).dropna().reset_index(drop=True)
-    )
+    # df = (df.replace([np.inf, -np.inf],np.nan).dropna().reset_index(drop=True))
+
+    df = df.replace([np.inf, -np.inf], np.nan)
+    
+    # REMOVE ROWS WITH INVALID OBSERVATIONS OR  MISSING VALUES
+    df = (df.dropna().reset_index(drop=True))
 
     return df
 
@@ -66,19 +75,15 @@ def building_features(
 """
 THIS VERSION LOAD THE STOCK DATASET AND SELECT A 10-YEAR PERIOD UNTIL THE CURRENT DAY
 """
-def building_features_v2(ticker: str, df: pd.DataFrame, year_selected: int) -> pd.DataFrame:
+def building_features_v2(ticker: str, df: pd.DataFrame, year_selected: int, for_prediction: bool=False) -> pd.DataFrame:
 
     df = load_stock_data(ticker=ticker)
 
     END_DATE = df["date"].max()
 
-    START_DATE = (
-        END_DATE - pd.DateOffset(years=year_selected)
-    )
+    START_DATE = (END_DATE - pd.DateOffset(years=year_selected))
 
-    df = (
-        df.loc[df["date"] >= START_DATE].copy()
-    ).reset_index(drop=True)
+    df = (df.loc[df["date"] >= START_DATE].copy()).reset_index(drop=True)
     
     df = add_stock_return_features(df)
     df = add_lag_stock_return_features(df)
